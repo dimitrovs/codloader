@@ -1,0 +1,26 @@
+# build output
+out/
+
+# third-party jars fetched by build.sh
+lib/*.jar
+
+# BlackBerry binaries are copyrighted and are not redistributed.
+cods/
+blackberry.com/
+*.cod
+
+*.log
+*.swp
+.idea/
+*.iml
+
+# native build output and debhelper state
+libretro/*.so
+libretro/coretest
+debian/codloader/
+debian/libretro-codloader/
+debian/.debhelper/
+debian/*.substvars
+debian/*.debhelper
+debian/debhelper-build-stamp
+debian/files

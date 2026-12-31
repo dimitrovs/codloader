@@ -1,0 +1,43 @@
+Source: codloader
+Section: otherosfs
+Priority: optional
+Maintainer: Stefan Dimitrov <stefan@dimitrov.li>
+Build-Depends: debhelper-compat (= 13),
+               default-jdk-headless (>= 2:1.17),
+               libasm-java (>= 9.0)
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: codloader
+Architecture: all
+Depends: ${misc:Depends},
+         default-jre (>= 2:1.17) | java17-runtime,
+         libasm-java (>= 9.0)
+Suggests: libretro-codloader
+Description: BlackBerry OS .cod application runtime for the JVM
+ codloader runs BlackBerry OS 7 applications (.cod files) on a desktop
+ Java VM. RIM bytecode is translated to standard JVM classfiles at
+ class-load time, and the BlackBerry OS API surface is reimplemented on
+ Swing/Java2D in a 640x480 device window.
+ .
+ The BlackBerry system modules (net_rim_cldc.cod and friends) are required
+ as a symbol database. They are not distributable; copy the Java/
+ directory of a BlackBerry 7.1 simulator installation to
+ ~/.local/share/codloader/lib (or set CODLOADER_LIBDIR).
+
+Package: libretro-codloader
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends},
+         codloader (= ${source:Version}),
+         default-jre-headless (>= 2:1.17) | java17-runtime-headless
+Description: libretro core for BlackBerry OS .cod applications
+ A libretro core that runs BlackBerry OS 7 applications inside RetroArch
+ and other libretro frontends. The .cod application files act as the
+ content ("ROMs"); the core embeds a Java VM hosting the codloader
+ runtime, presents the 640x480 framebuffer at 60 fps, and maps the
+ RetroPad onto BlackBerry trackpad and key input.
+ .
+ The BlackBerry system modules must be placed in the frontend's system
+ directory under codloader/ (BIOS-style firmware). Applications shipped
+ as several .cod modules are loaded through a .codset manifest listing
+ the module files.

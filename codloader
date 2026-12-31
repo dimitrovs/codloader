@@ -1,0 +1,35 @@
+#!/bin/bash
+# codloader — run a BlackBerry OS 7 .cod application on the JVM.
+#
+# Usage: ./codloader [java-options] <app.cod> [more.cod ...] [--overlay=<dir>] [--verify-only]
+#
+# The BlackBerry system modules (net_rim_cldc.cod etc.) are needed as a symbol
+# database. Point CODLOADER_LIBDIR at a directory containing them, e.g. the
+# "Java" directory of a BlackBerry simulator installation.
+set -e
+cd "$(dirname "$0")"
+
+LIBDIR="${CODLOADER_LIBDIR:-/mnt/c/Users/User/AppData/Local/Research In Motion/BlackBerry Smartphone Simulators 7.1.0/7.1.0.355 (9930)/Java}"
+
+if [ ! -d "$LIBDIR" ]; then
+    echo "error: library directory not found: $LIBDIR" >&2
+    echo "set CODLOADER_LIBDIR to a directory containing net_rim_cldc.cod" >&2
+    exit 2
+fi
+
+if [ ! -d out/classes ]; then
+    ./build.sh
+fi
+
+JAVA_OPTS=()
+ARGS=()
+for a in "$@"; do
+    case "$a" in
+        -D*|-X*) JAVA_OPTS+=("$a") ;;
+        *) ARGS+=("$a") ;;
+    esac
+done
+
+exec java -cp out/classes:lib/asm-9.7.1.jar:lib/asm-util-9.7.1.jar \
+    "${JAVA_OPTS[@]}" \
+    dev.codloader.runtime.Launcher "$LIBDIR" "${ARGS[@]}"

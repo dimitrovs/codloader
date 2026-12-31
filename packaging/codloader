@@ -1,0 +1,41 @@
+#!/bin/bash
+# codloader — run a BlackBerry OS 7 .cod application on the JVM.
+# (System-installed launcher; the development tree has its own ./codloader.)
+#
+# Usage: codloader [java-options] <app.cod> [more.cod ...] [--overlay=<dir>] [--verify-only]
+#
+# The BlackBerry system modules (net_rim_cldc.cod etc.) are needed as a
+# symbol database. They are looked up in:
+#   1. $CODLOADER_LIBDIR
+#   2. ${XDG_DATA_HOME:-~/.local/share}/codloader/lib
+#   3. /usr/share/codloader/lib
+set -e
+
+CLASSPATH=/usr/share/codloader/codloader.jar:/usr/share/java/asm.jar:/usr/share/java/asm-util.jar
+
+LIBDIR=
+for d in "$CODLOADER_LIBDIR" "${XDG_DATA_HOME:-$HOME/.local/share}/codloader/lib" /usr/share/codloader/lib; do
+    if [ -n "$d" ] && [ -f "$d/net_rim_cldc.cod" ]; then
+        LIBDIR="$d"
+        break
+    fi
+done
+if [ -z "$LIBDIR" ]; then
+    echo "error: BlackBerry system modules not found (net_rim_cldc.cod)" >&2
+    echo "copy the Java/ directory of a BlackBerry 7.1 simulator to" >&2
+    echo "  ${XDG_DATA_HOME:-$HOME/.local/share}/codloader/lib" >&2
+    echo "or set CODLOADER_LIBDIR to it" >&2
+    exit 2
+fi
+
+JAVA_OPTS=()
+ARGS=()
+for a in "$@"; do
+    case "$a" in
+        -D*|-X*) JAVA_OPTS+=("$a") ;;
+        *) ARGS+=("$a") ;;
+    esac
+done
+
+exec java -cp "$CLASSPATH" "${JAVA_OPTS[@]}" \
+    dev.codloader.runtime.Launcher "$LIBDIR" "${ARGS[@]}"

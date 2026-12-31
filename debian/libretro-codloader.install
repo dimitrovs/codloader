@@ -1,0 +1,2 @@
+libretro/codloader_libretro.so usr/lib/${DEB_HOST_MULTIARCH}/libretro/
+libretro/codloader_libretro.info usr/share/libretro/info/

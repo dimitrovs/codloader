@@ -1,0 +1,53 @@
+.TH CODLOADER 1 "June 2026" "codloader 0.1.0" "User Commands"
+.SH NAME
+codloader \- run BlackBerry OS 7 .cod applications on the JVM
+.SH SYNOPSIS
+.B codloader
+.RI [ java-options ]
+.I app.cod
+.RI [ more.cod " ...]"
+.RB [ \-\-overlay= \fIdir\fR]
+.RB [ \-\-verify\-only ]
+.SH DESCRIPTION
+.B codloader
+is a compatibility layer that runs BlackBerry OS 7 applications on a desktop
+Java VM. RIM bytecode is translated to JVM classfiles at class-load time and
+the BlackBerry API is implemented on Swing/Java2D in a 640x480 window.
+.PP
+Multiple .cod files may be given when an application ships as several modules
+(for example a game plus its resource module).
+.SH OPTIONS
+.TP
+.BI \-\-overlay= dir
+Overlay directory whose files take precedence over the application's bundled
+resources.
+.TP
+.B \-\-verify\-only
+Translate and class-load every class of the application without running it,
+then report a pass/fail summary.
+.TP
+.BI \-D property=value ", " \-X option
+Options starting with \fB\-D\fR or \fB\-X\fR are passed to the JVM. Useful
+properties: \fBcodloader.debug\fR (UI tracing), \fBcodloader.headless\fR (no
+window), \fBcodloader.screenshot=\fIfile\fR (timed framebuffer capture),
+\fBcodloader.input=\fIscript\fR (scripted input).
+.SH SYSTEM MODULES
+The BlackBerry system modules (net_rim_cldc.cod and friends) are required as
+a symbol database. They are not distributable and must be copied from a
+BlackBerry 7.1 simulator installation (its \fIJava/\fR directory). Searched in
+order:
+.IP 1. 3
+.B $CODLOADER_LIBDIR
+.IP 2. 3
+.I ${XDG_DATA_HOME:-~/.local/share}/codloader/lib
+.IP 3. 3
+.I /usr/share/codloader/lib
+.SH KEYS
+Arrow keys move the trackpad; Enter clicks it; Escape is the back key.
+Other keys are delivered to the application as typed characters.
+.SH SEE ALSO
+The libretro core \fBcodloader_libretro.so\fR (package
+.BR libretro-codloader )
+runs the same content inside RetroArch.
+.SH AUTHOR
+Stefan Dimitrov

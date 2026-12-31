@@ -1,0 +1,10 @@
+# Keep non-distributable and bulky material out of the source package:
+# RIM-copyrighted .cod files, the downloaded ASM jars, the local API doc
+# mirror, and build output.
+tar-ignore = cods
+tar-ignore = lib
+tar-ignore = out
+tar-ignore = blackberry.com
+tar-ignore = .git
+tar-ignore = *.so
+tar-ignore = libretro/coretest

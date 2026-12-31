@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+
+include /usr/share/dpkg/architecture.mk
+
+export JAVA_HOME ?= /usr/lib/jvm/default-java
+
+DEB_CLASSES := out/deb-classes
+DEB_JAR     := out/codloader.jar
+ASM_JARS    := /usr/share/java/asm.jar:/usr/share/java/asm-util.jar
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	mkdir -p $(DEB_CLASSES)
+	find src/main/java -name '*.java' > out/deb-sources.txt
+	javac -g -cp $(ASM_JARS) -d $(DEB_CLASSES) @out/deb-sources.txt
+	jar cfe $(DEB_JAR) dev.codloader.runtime.Launcher -C $(DEB_CLASSES) .
+	$(MAKE) -C libretro JAVA_HOME=$(JAVA_HOME) codloader_libretro.so
+
+override_dh_auto_clean:
+	rm -rf out
+	$(MAKE) -C libretro clean
+
+override_dh_auto_test:

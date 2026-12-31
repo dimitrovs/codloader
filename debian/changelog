@@ -1,0 +1,10 @@
+codloader (0.1.0) unstable; urgency=medium
+
+  * Initial release.
+  * Java runtime package (codloader): translates RIM bytecode to JVM
+    classfiles at class-load time; BlackBerry API shims on Swing/Java2D.
+  * libretro core package (libretro-codloader): runs .cod applications
+    as content inside RetroArch; system modules are read from the
+    frontend system directory (codloader/).
+
+ -- Stefan Dimitrov <stefan@dimitrov.li>  Wed, 10 Jun 2026 12:00:00 +0200

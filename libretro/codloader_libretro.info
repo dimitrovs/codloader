@@ -1,0 +1,36 @@
+# Software Information
+display_name = "BlackBerry OS (codloader)"
+authors = "Stefan Dimitrov"
+supported_extensions = "cod|codset"
+corename = "codloader"
+categories = "Emulator"
+license = "GPLv3+"
+permissions = ""
+display_version = "0.1.0"
+
+# Hardware Information
+manufacturer = "Research In Motion"
+systemname = "BlackBerry OS"
+systemid = "blackberry_os"
+
+# Libretro Features
+database = ""
+supports_no_game = "false"
+savestate = "false"
+cheats = "false"
+input_descriptors = "true"
+memory_descriptors = "false"
+libretro_saves = "false"
+core_options = "false"
+hw_render = "false"
+needs_fullpath = "true"
+disk_control = "false"
+is_experimental = "true"
+
+# Firmware Information
+firmware_count = 1
+firmware0_desc = "codloader/net_rim_cldc.cod (BlackBerry OS 7.1 system modules; copy the whole Java/ directory of a BlackBerry simulator into system/codloader/)"
+firmware0_path = "codloader/net_rim_cldc.cod"
+firmware0_opt = "false"
+
+notes = "(!) Requires a Java runtime (JRE 17+) on the host.|(!) BlackBerry system modules must be placed in the frontend system directory under codloader/.|Content is a .cod application; multi-module apps use a .codset manifest listing the sibling .cod files.|RetroPad: D-pad = trackpad, A = click, B = back/escape, Start = enter, X = space, Select = BlackBerry menu key."
