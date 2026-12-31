@@ -17,7 +17,7 @@ package dev.codloader.runtime;
 
 /**
  * Where completed frames go. The backend shows {@code Device.currentFrame()}
- * (the application's 640x480 frame, or the system UI's frame at its own
+ * (the application's 480x800 frame, or the system UI's frame at its own
  * size) and must hold that image's monitor while reading it.
  * Selected with -Dcodloader.display=swing|fbdev|none.
  */

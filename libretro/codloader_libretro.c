@@ -40,8 +40,8 @@
 #define CORE_NAME    "codloader"
 #define CORE_VERSION "0.1.0"
 
-#define FB_WIDTH  640
-#define FB_HEIGHT 480
+#define FB_WIDTH  480
+#define FB_HEIGHT 800
 #define FPS        60.0
 #define SAMPLE_RATE 44100.0
 #define AUDIO_FRAMES_PER_RUN 735   /* 44100 / 60 */

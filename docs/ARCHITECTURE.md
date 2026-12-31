@@ -101,7 +101,7 @@ practical.
 
 ## 4. The runtime device (dev.codloader.runtime)
 
-`Device` models the handset: a 640x480 framebuffer (back buffer) presented
+`Device` models the handset: a 480x800 framebuffer (back buffer) presented
 into a Swing window through a locked front buffer (no tearing), a single
 event-dispatch thread with a queue (`Application.enterEventDispatcher` runs
 it), and an input mapper that turns AWT key events into BlackBerry-style

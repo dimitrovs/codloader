@@ -16,7 +16,7 @@
 #include <unistd.h>
 
 static char sysdir[1024] = "/tmp";
-static uint32_t last_frame[640 * 480];
+static uint32_t last_frame[480 * 800];
 static unsigned last_w, last_h;
 static int frame_no;
 static bool shutdown_requested;

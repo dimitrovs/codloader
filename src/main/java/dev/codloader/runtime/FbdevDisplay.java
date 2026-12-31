@@ -36,7 +36,7 @@ import java.util.Map;
  *  - fbdev: frames are written to a kernel framebuffer device (/dev/fb0),
  *    16 bpp RGB565 or 32 bpp XRGB8888.
  *
- * Application frames (640x480) are scaled to the panel; the system UI's
+ * Application frames (480x800) are scaled to the panel; the system UI's
  * frame is already panel-sized and is copied 1:1.
  *
  * Properties:

@@ -27,8 +27,9 @@ import java.util.concurrent.LinkedBlockingQueue;
  * application event queue (the thread that called enterEventDispatcher).
  */
 public final class Device {
-    public static final int WIDTH = 640;
-    public static final int HEIGHT = 480;
+    /** Torch 9860 portrait size. The Android handset uses the same logical screen. */
+    public static final int WIDTH = 480;
+    public static final int HEIGHT = 800;
 
     private static Device instance;
 
@@ -100,7 +101,7 @@ public final class Device {
 
     // ---- system UI surface ----
     // The home screen and switcher are not BlackBerry applications, so they are
-    // not tied to the 640x480 application screen: they draw at the display's
+    // not tied to the 480x800 application screen: they draw at the display's
     // own resolution into a separate buffer, which is shown instead of the
     // application's frame while the system UI is in the foreground.
 

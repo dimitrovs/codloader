@@ -42,7 +42,7 @@ of these locations.
 The core embeds a JVM (found via `dlopen` of `libjvm.so` — `$JAVA_HOME`,
 then the usual `/usr/lib/jvm` locations, overridable with `$LIBJVM_PATH`)
 and hosts the codloader runtime headlessly. The BlackBerry app runs in real
-time on its own threads; each `retro_run` presents the current 640x480
+time on its own threads; each `retro_run` presents the current 480x800
 XRGB8888 framebuffer at 60 fps and feeds RetroPad input into the device
 event queue.
 
@@ -55,7 +55,7 @@ event queue.
   ```
   # brickbreaker.codset
   net_rim_device_apps_games_brickbreaker.cod
-  net_rim_device_apps_games_brickbreaker640x480Resources_t_r.cod
+  net_rim_device_apps_games_brickbreaker480x800Resources_t_r.cod
   overlay=resources_overlay
   ```
 

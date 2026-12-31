@@ -142,7 +142,7 @@ extracts the embedded resources of any COD.
 - HTTP via `net.rim.device.api.io.transport` is bridged to `java.net`;
   BB-specific transports (BIS-B, MDS, WAP) all behave like direct TCP.
 - Audio is silent (players run, listeners fire, no sound output).
-- The application display is fixed at 640x480 (the 9930 "touch+rotate" form factor);
+- The application display is fixed at 480×800 portrait (the Torch 9860);
   apps that probe other form factors may pick mismatched resources.
 - Touch input is not delivered (the device reports a touchscreen, as the 9930
   does, so apps draw their touch affordances, but only trackpad and keys work).

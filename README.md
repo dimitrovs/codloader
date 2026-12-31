@@ -5,13 +5,14 @@ by translating RIM's proprietary bytecode to JVM bytecode at load time and
 reimplementing the BlackBerry API surface on Java2D/Swing.
 
 The original `.cod` binaries are loaded **unmodified**; no source, no SDK, no
-emulator. BrickBreaker from BlackBerry OS 7.1.0.355 (9930 simulator) is fully
-playable. This tree is the Linux runtime: translator, API shims, the Swing
-and framebuffer display, and the libretro core.
+emulator. The logical screen is the Torch 9860, 480×800 portrait.
+BrickBreaker from that simulator is what `./run.sh` launches. This tree is
+the Linux runtime: translator, API shims, the Swing and framebuffer display,
+and the libretro core.
 
 ```
 ./build.sh     # compile the runtime + API shims (needs OpenJDK 17+)
-./run.sh       # launch BrickBreaker in a 640x480 window
+./run.sh       # launch BrickBreaker in a 480x800 window
 ```
 
 Controls: arrow keys = move paddle / menu focus, Enter = select/click,
@@ -33,7 +34,7 @@ Space = launch ball, Esc = back.
    └─ dev.codloader.runtime.CodClassLoader   defines translated classes
         on demand; net.rim.** / javax.microedition.** resolve against the
         hand-written shim library (src/main/java/net/rim/**)
-   └─ dev.codloader.runtime.Device     640x480 framebuffer + Swing window +
+   └─ dev.codloader.runtime.Device     480x800 framebuffer + Swing window +
         event dispatch thread (the BlackBerry "UI engine")
 ```
 

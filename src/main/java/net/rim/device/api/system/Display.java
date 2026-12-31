@@ -32,15 +32,18 @@ public class Display {
 
     private Display() {}
 
-    public static int getHorizontalResolution() { return 640; }
+    public static int getHorizontalResolution() { return dev.codloader.runtime.Device.WIDTH; }
 
-    public static int getVerticalResolution() { return 480; }
+    public static int getVerticalResolution() { return dev.codloader.runtime.Device.HEIGHT; }
 
-    public static int getWidth() { return 640; }
+    public static int getWidth() { return dev.codloader.runtime.Device.WIDTH; }
 
-    public static int getHeight() { return 480; }
+    public static int getHeight() { return dev.codloader.runtime.Device.HEIGHT; }
 
-    public static int getOrientation() { return ORIENTATION_LANDSCAPE; }
+    public static int getOrientation() {
+        return dev.codloader.runtime.Device.HEIGHT >= dev.codloader.runtime.Device.WIDTH
+                ? ORIENTATION_PORTRAIT : ORIENTATION_LANDSCAPE;
+    }
 
     public static boolean isColor() { return true; }
 
