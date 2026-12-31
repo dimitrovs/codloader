@@ -31,6 +31,8 @@ public final class InputMapper {
         void navigationMovement(int dx, int dy, int status, int time);
         void navigationClick(int status, int time);
         void navigationUnclick(int status, int time);
+        /** Absolute touch in logical screen coordinates. Default ignores it. */
+        default void touch(int event, int x, int y, int time) {}
     }
 
     private static volatile EventSink sink;
@@ -181,6 +183,22 @@ public final class InputMapper {
             Device.get().saveScreenshot(action.substring(5).trim());
             return;
         }
+        if (action.startsWith("touch:")) {  // touch:down:x:y, touch:up:x:y, touch:move:x:y
+            String[] p = action.split(":");
+            if (p.length >= 4) {
+                int ev = switch (p[1]) {
+                    case "down" -> net.rim.device.api.ui.TouchEvent.DOWN;
+                    case "up" -> net.rim.device.api.ui.TouchEvent.UP;
+                    case "move" -> net.rim.device.api.ui.TouchEvent.MOVE;
+                    case "cancel" -> net.rim.device.api.ui.TouchEvent.CANCEL;
+                    default -> Integer.parseInt(p[1]);
+                };
+                int x = Integer.parseInt(p[2]);
+                int y = Integer.parseInt(p[3]);
+                injectTouch(ev, x, y);
+            }
+            return;
+        }
         if (action.equals("pagedump")) { Device.get().dumpPage(); return; }
         if (action.startsWith("item:")) {   // choose an open menu's item by its label, e.g. item:Back
             java.util.function.Consumer<String> o = openHook;
@@ -248,8 +266,16 @@ public final class InputMapper {
         t.start();
     }
 
+    // COD event times are a signed int. 2048 moves only when time - last > 300,
+    // and last starts at 0, so a negative wall-clock stamp never qualifies.
+    // The epoch sits 1s in the past so the first stamp already clears that gate.
+    private static final long EVENT_EPOCH_MS = System.currentTimeMillis() - 1_000L;
+
     private static int now() {
-        return (int) System.currentTimeMillis();
+        long elapsed = System.currentTimeMillis() - EVENT_EPOCH_MS;
+        if (elapsed < 1L) return 1;
+        if (elapsed > Integer.MAX_VALUE) return Integer.MAX_VALUE;
+        return (int) elapsed;
     }
 
     // ---- programmatic injection (libretro bridge, tests) ----
@@ -257,6 +283,12 @@ public final class InputMapper {
     public static void injectNavigationMovement(int dx, int dy) {
         int t = now();
         deliver(s -> s.navigationMovement(dx, dy, 0, t));
+    }
+
+    /** One absolute touch event in logical screen coordinates. */
+    public static void injectTouch(int event, int x, int y) {
+        int t = now();
+        deliver(s -> s.touch(event, x, y, t));
     }
 
     public static void injectNavigationClick(boolean down) {
